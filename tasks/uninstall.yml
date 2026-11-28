@@ -42,6 +42,7 @@
               {{ prometheus_ssh_exporter_container_network }}
           register: prometheus_ssh_exporter_network_deletion_result
           changed_when: prometheus_ssh_exporter_container_network in prometheus_ssh_exporter_network_deletion_result.stdout
+          failed_when: prometheus_ssh_exporter_network_deletion_result.rc != 0 and 'not found' not in prometheus_ssh_exporter_network_deletion_result.stderr
 
     - name: Ensure Prometheus SSH exporter path does not exist
       ansible.builtin.file:
