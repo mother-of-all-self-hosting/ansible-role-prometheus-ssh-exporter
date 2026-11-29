@@ -94,7 +94,7 @@
       {{
         prometheus_ssh_exporter_support_files_result.changed | default(false)
         or prometheus_ssh_exporter_config_file_result.changed | default(false)
-        or prometheus_ssh_exporter_systemd_service_result.changed | default(false)
         or prometheus_ssh_exporter_container_image_pull_result_ansible_module.changed | default(false)
         or prometheus_ssh_exporter_container_image_pull_result_command.changed | default(false)
+        or prometheus_ssh_exporter_systemd_service_result.changed | default(false)
       }}
