@@ -1,5 +1,6 @@
 # SPDX-FileCopyrightText: 2023 Nikita Chernyi
 # SPDX-FileCopyrightText: 2024 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2026 Suguru Hirahara
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -29,6 +30,13 @@
   with_items:
     - prometheus_ssh_exporter_uid
     - prometheus_ssh_exporter_gid
+
+- name: Fail if Prometheus SSH exporter architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ prometheus_ssh_exporter_architecture }}`) which is not currently supported.
+      This Prometheus SSH exporter role also does not support self-building yet, so it's not possible to make use of it.
+  when: "prometheus_ssh_exporter_architecture not in ['amd64', 'arm32', 'arm64']"
 
 - name: Run if Traefik is enabled
   when: prometheus_ssh_exporter_container_labels_traefik_enabled | bool
