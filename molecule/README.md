@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -60,6 +60,10 @@ This exporter probes SSH servers, so the scenario is built around an SSH server 
 - the version the running binary reports matches `prometheus_ssh_exporter_version`
 
 Everything is offline: the only thing probed is a container on the network the role created.
+
+### `default-stale-container`
+
+Tests that Prometheus SSH exporter is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
