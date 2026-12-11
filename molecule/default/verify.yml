@@ -30,6 +30,8 @@
     # nor this scenario's extension.
     prometheus_ssh_exporter_molecule_unknown_module: molecule_module_that_does_not_exist
 
+    prometheus_ssh_exporter_verify_timezone: Asia/Tokyo
+
     prometheus_ssh_exporter_verify_units:
       - prometheus-ssh-exporter.service
 
@@ -117,13 +119,12 @@
               {{ prometheus_ssh_exporter_container.NetworkSettings.Networks.keys() | list }}
             success_msg: "The container runs on {{ prometheus_ssh_exporter_container_network }}, as the role configured"
 
-        - name: Assert the role's env file reached the Prometheus SSH exporter container
+        - name: Assert that the role's timezone reached the container environment
           ansible.builtin.assert:
-            that: >-
-              ('TZ=' ~ prometheus_ssh_exporter_defaults.prometheus_ssh_exporter_environment_variables_tz)
-              in prometheus_ssh_exporter_container.Config.Env
-            fail_msg: "The container's environment does not carry the role's TZ setting: {{ prometheus_ssh_exporter_container.Config.Env }}"
-            success_msg: "The container's environment carries the role's TZ setting, so --env-file found the file the role wrote"
+            that:
+              - ('TZ=' ~ prometheus_ssh_exporter_verify_timezone) in prometheus_ssh_exporter_container.Config.Env
+            fail_msg: "templates/env.j2 did not put TZ={{ prometheus_ssh_exporter_verify_timezone }} on the container"
+            success_msg: "The container environment carries TZ={{ prometheus_ssh_exporter_verify_timezone }}"
 
         - name: Assert the role's labels file reached the Prometheus SSH exporter container
           ansible.builtin.assert:

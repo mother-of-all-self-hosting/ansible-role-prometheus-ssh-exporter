@@ -143,6 +143,11 @@ provisioner:
               command: hostname
               output_metric: true
               timeout: 10
+
+        # Neither the role's default of UTC nor the test host's zone, so
+        # that the timezone the container ends up in can only have come from
+        # templates/env.j2.
+        prometheus_ssh_exporter_environment_variables_tz: Asia/Tokyo
   env:
     # Workaround for https://github.com/ansible/molecule/issues/4391
     ANSIBLE_ROLES_PATH: ${MOLECULE_PROJECT_DIRECTORY}/..:/.ansible/roles:/usr/share/ansible/roles:/etc/ansible/roles:~/.ansible/roles
